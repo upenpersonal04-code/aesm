@@ -1,0 +1,10 @@
+{
+  "name": "aems",
+  "version": "1.0.0",
+  "description": "Autonomous Energy Management System demo (solar, wind, battery)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}
