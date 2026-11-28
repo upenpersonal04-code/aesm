@@ -1,10 +1,9 @@
 {
-  "name": "aems",
-  "version": "1.0.0",
-  "description": "Autonomous Energy Management System demo (solar, wind, battery)",
+  "name": "prakhar",
+  "version": "2.0.0",
+  "description": "Prakhar: smart energy, sharp decisions. Simulated solar + wind + battery management demo.",
   "main": "server.js",
-  "scripts": {
-    "start": "node server.js"
-  },
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
   "license": "MIT"
 }
