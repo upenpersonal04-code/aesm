@@ -4,6 +4,6 @@
   "description": "Prakhar: smart energy, sharp decisions. Simulated solar + wind + battery management demo.",
   "main": "server.js",
   "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" },
+ "engines": { "node": "20.x" }
   "license": "MIT"
 }
