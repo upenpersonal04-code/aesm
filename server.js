@@ -14,7 +14,13 @@ const save = () => fs.writeFileSync(UF, JSON.stringify(users, null, 1));
 const codeFile = path.join(DATA, 'admin-code.txt');   // invite code needed for Admin sign up
 let ADMIN_CODE = process.env.ADMIN_CODE;
 if (!ADMIN_CODE) { try { ADMIN_CODE = fs.readFileSync(codeFile, 'utf8').trim(); } catch (e) { ADMIN_CODE = crypto.randomBytes(4).toString('hex'); fs.writeFileSync(codeFile, ADMIN_CODE); } }
-console.log('Admin invite code (needed for Admin sign up): ' + ADMIN_CODE);
+console.log(process.env.ADMIN_CODE ? 'Admin invite code set from ADMIN_CODE.' : 'Admin invite code (needed for Admin sign up): ' + ADMIN_CODE);
+// Optional: create or reset a ready-made admin account on every start (set ADMIN_USERNAME and ADMIN_PASSWORD in the host's environment)
+if (process.env.ADMIN_USERNAME && process.env.ADMIN_PASSWORD) {
+  const un = process.env.ADMIN_USERNAME, pw = process.env.ADMIN_PASSWORD;
+  if (NAME.test(un) && pw.length >= 8) { users[un.toLowerCase()] = { username: un, role: 'Admin', ...hash(pw) }; save(); console.log('Admin account ready: ' + un); }
+  else console.log('ADMIN_USERNAME / ADMIN_PASSWORD ignored: username needs 3-20 letters, numbers, . _ - and the password 8+ characters.');
+}
 const sessions = new Map(), tries = new Map();
 // Stage 2/3 storage: saved history, share links, device keys, hardware readings (small JSON files in data/)
 const load = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')); } catch (e) { return d; } };
